@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Issue a TLS certificate from your private CA](images/uc_private_tls_flow.svg)
+![Issue a TLS certificate from your private CA](images/uc_private_tls_flow.svg#only-light)
+![Issue a TLS certificate from your private CA](images/uc_private_tls_flow_dark.svg#only-dark)
 
 The key pair is created in [Key Management](key_management.md). The certificate request uses that key and a [certificate profile](certificate_profiles.md), which sets the CA, validity, key types, allowed domains and approval. After approval, CLM sends the request to the CA and stores the issued certificate.
 

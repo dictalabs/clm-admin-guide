@@ -11,7 +11,8 @@
 
 ## How it works
 
-![Order a public TLS certificate](images/uc_public_tls_flow.svg)
+![Order a public TLS certificate](images/uc_public_tls_flow.svg#only-light)
+![Order a public TLS certificate](images/uc_public_tls_flow_dark.svg#only-dark)
 
 The CA connector holds the CA account. The [certificate profile](certificate_profiles.md) selects the CA product (for example DV, OV or EV), validity and allowed domains. CLM places the order with the CA. If the CA must validate the domain, CLM shows what to publish, then collects the certificate once it is issued.
 

@@ -11,7 +11,8 @@
 
 ## How it works
 
-![Enroll devices with CMP](images/uc_cmp_flow.svg)
+![Enroll devices with CMP](images/uc_cmp_flow.svg#only-light)
+![Enroll devices with CMP](images/uc_cmp_flow_dark.svg#only-dark)
 
 The CMP profile sets the certificate profile and the endpoint path. CLM pushes the profile's configuration to the CMP endpoint. Clients authenticate with the profile's shared secret, and CLM issues the certificate through the certificate profile's CA, or holds it for approval.
 

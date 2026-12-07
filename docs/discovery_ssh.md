@@ -16,7 +16,8 @@ Click **Discover** to run the scan immediately. Certificates found are imported 
 
 ## How it works
 
-![How the SSH connection to the target host is made](images/discovery_ssh_connection_flow.svg)
+![How the SSH connection to the target host is made](images/discovery_ssh_connection_flow.svg#only-light)
+![How the SSH connection to the target host is made](images/discovery_ssh_connection_flow_dark.svg#only-dark)
 
 1. CLM opens an SSH session to the target using **Host**/**Port**/**Username** and either the **Password** or **Private Key**, authenticating against the host's own SSH server.
 2. It walks **Search Path** on that host, looking for files matching **File Formats**.

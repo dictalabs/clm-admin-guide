@@ -2258,7 +2258,8 @@
 </ul>
 <p>Click <strong>Discover</strong> to run the scan immediately. Certificates found are imported into <a href="../certificates/">Certificates</a> tagged <code>DISCOVERY IMPORT</code>, and the run is logged to <a href="../audit/">Audit → Discovery Logs</a>.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="How the SSH connection to the target host is made" src="../images/discovery_ssh_connection_flow.svg" /></p>
+<p><img alt="How the SSH connection to the target host is made" src="../images/discovery_ssh_connection_flow.svg#only-light" />
+<img alt="How the SSH connection to the target host is made" src="../images/discovery_ssh_connection_flow_dark.svg#only-dark" /></p>
 <ol>
 <li>CLM opens an SSH session to the target using <strong>Host</strong>/<strong>Port</strong>/<strong>Username</strong> and either the <strong>Password</strong> or <strong>Private Key</strong>, authenticating against the host's own SSH server.</li>
 <li>It walks <strong>Search Path</strong> on that host, looking for files matching <strong>File Formats</strong>.</li>

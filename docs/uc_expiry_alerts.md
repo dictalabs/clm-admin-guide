@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Get alerted before certificates expire](images/uc_expiry_alerts_flow.svg)
+![Get alerted before certificates expire](images/uc_expiry_alerts_flow.svg#only-light)
+![Get alerted before certificates expire](images/uc_expiry_alerts_flow_dark.svg#only-dark)
 
 An alert checks for certificates or CRLs that expire within the number of days you set, and sends an email through an SMTP connector at the daily send time.
 

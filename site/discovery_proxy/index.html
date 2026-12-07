@@ -2267,7 +2267,8 @@
 </ul>
 <p>Click <strong>Discover</strong> to run the scan immediately. Certificates found are imported into <a href="../certificates/">Certificates</a> tagged <code>DISCOVERY IMPORT</code>, and the run is logged to <a href="../audit/">Audit → Discovery Logs</a>.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="How Proxy Discovery connects" src="../images/discovery_proxy_flow.svg" /></p>
+<p><img alt="How Proxy Discovery connects" src="../images/discovery_proxy_flow.svg#only-light" />
+<img alt="How Proxy Discovery connects" src="../images/discovery_proxy_flow_dark.svg#only-dark" /></p>
 <p>The two modes reach certificates in different ways:</p>
 <ul>
 <li><strong>Active TLS</strong> — for each entry in <strong>Targets</strong>, CLM connects to <strong>Proxy URL</strong> (authenticating with <strong>Proxy Username</strong>/<strong>Proxy Password</strong> if given), asks it to tunnel a TLS handshake to that target, and reads the certificate the target presents at the far end — the same thing <a href="../discovery_ssl/#how-it-works">SSL Discovery</a> does, just routed through the proxy instead of connecting directly.</li>

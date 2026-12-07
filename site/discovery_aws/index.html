@@ -2257,7 +2257,8 @@
 </ul>
 <p>Click <strong>Discover</strong> to run the scan immediately. Certificates found are imported into <a href="../certificates/">Certificates</a> tagged <code>DISCOVERY IMPORT</code>, and the run is logged to <a href="../audit/">Audit → Discovery Logs</a>.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="How AWS ACM Discovery connects" src="../images/discovery_aws_flow.svg" /></p>
+<p><img alt="How AWS ACM Discovery connects" src="../images/discovery_aws_flow.svg#only-light" />
+<img alt="How AWS ACM Discovery connects" src="../images/discovery_aws_flow_dark.svg#only-dark" /></p>
 <ol>
 <li>CLM authenticates to AWS with <strong>Access Key ID</strong>/<strong>Secret Access Key</strong> (and <strong>Session Token</strong>, if given); if <strong>Assume Role ARN</strong> is set, it assumes that role first and uses the resulting temporary credentials instead.</li>
 <li>For each listed <strong>Region</strong>, it calls <code>acm:ListCertificates</code>, then <code>acm:GetCertificate</code> for each certificate ARN returned.</li>

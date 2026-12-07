@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Enroll IoT and industrial devices with EST](images/uc_est_flow.svg)
+![Enroll IoT and industrial devices with EST](images/uc_est_flow.svg#only-light)
+![Enroll IoT and industrial devices with EST](images/uc_est_flow_dark.svg#only-dark)
 
 Each device is registered on the EST profile with an identifier that must match the common name in its CSR. The first enrollment uses a one-time bootstrap credential. After that, the device signs in with its current certificate to renew. Each renewal uses a new key, and the old certificate is revoked as superseded.
 

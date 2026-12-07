@@ -21,7 +21,8 @@ Click **Discover** to run the scan immediately. Certificates found are imported 
 
 ## How it works
 
-![How AD CS Discovery connects](images/discovery_adcs_flow.svg)
+![How AD CS Discovery connects](images/discovery_adcs_flow.svg#only-light)
+![How AD CS Discovery connects](images/discovery_adcs_flow_dark.svg#only-dark)
 
 1. CLM binds to **Domain Controller** using **Bind User**/**Bind Password** — over TLS if the URL is `ldaps://`, or upgraded with StartTLS first if **Use StartTLS** is on.
 2. It searches under **Base DN** for the object types selected in **Scopes**, and reads each matching object's certificate attribute.

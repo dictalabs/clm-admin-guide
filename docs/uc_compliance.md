@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Check certificates against your security policy](images/uc_compliance_flow.svg)
+![Check certificates against your security policy](images/uc_compliance_flow.svg#only-light)
+![Check certificates against your security policy](images/uc_compliance_flow_dark.svg#only-dark)
 
 A **compliance rule** is one check, such as a minimum RSA key size. A **compliance profile** groups rules: **Pre-Request** rules run before a request is issued, and **Post-Issuance** rules run against the issued certificate. A **Warning** rule logs the problem, and a **Blocking** rule denies the request or certificate. The profile is attached to a CA connector, so every certificate issued through it is checked.
 

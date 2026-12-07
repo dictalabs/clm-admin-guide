@@ -17,7 +17,8 @@ Click **Discover** to run the scan immediately. Certificates found are imported 
 
 ## How it works
 
-![How File Scan Discovery works](images/discovery_filescan_flow.svg)
+![How File Scan Discovery works](images/discovery_filescan_flow.svg#only-light)
+![How File Scan Discovery works](images/discovery_filescan_flow_dark.svg#only-dark)
 
 CLM walks the given **Path to Scan** directly on its own server (there's no remote host or credentials involved — only a path that exists on the CLM server's filesystem):
 

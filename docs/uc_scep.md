@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Enroll network devices with SCEP](images/uc_scep_flow.svg)
+![Enroll network devices with SCEP](images/uc_scep_flow.svg#only-light)
+![Enroll network devices with SCEP](images/uc_scep_flow_dark.svg#only-dark)
 
 The device downloads the SCEP profile's RA certificate, creates a key, and sends a certificate request with a challenge password. CLM checks the password and the profile's key and validity rules, then issues the certificate through the certificate profile's CA.
 

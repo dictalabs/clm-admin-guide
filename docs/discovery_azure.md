@@ -16,7 +16,8 @@ Click **Discover** to run the scan immediately. Certificates found are imported 
 
 ## How it works
 
-![How Azure Key Vault Discovery connects](images/discovery_azure_flow.svg)
+![How Azure Key Vault Discovery connects](images/discovery_azure_flow.svg#only-light)
+![How Azure Key Vault Discovery connects](images/discovery_azure_flow_dark.svg#only-dark)
 
 1. CLM authenticates to Microsoft Entra ID as the service principal (**Tenant ID**/**Client ID**/**Client Secret**) to get an access token.
 2. For each listed **Vault URL**, it lists the certificates in that vault, then fetches each one.

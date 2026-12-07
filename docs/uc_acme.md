@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Automate web server certificates with ACME](images/uc_acme_flow.svg)
+![Automate web server certificates with ACME](images/uc_acme_flow.svg#only-light)
+![Automate web server certificates with ACME](images/uc_acme_flow_dark.svg#only-dark)
 
 The ACME profile gives a directory URL that clients talk to. An External Account Binding (EAB) key ties the client's ACME account to your organization. The client proves it controls the domain with an **http-01** or **dns-01** challenge, then CLM issues the certificate through the profile's CA. The client renews it on its own before it expires.
 

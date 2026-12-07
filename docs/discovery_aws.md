@@ -15,7 +15,8 @@ Click **Discover** to run the scan immediately. Certificates found are imported 
 
 ## How it works
 
-![How AWS ACM Discovery connects](images/discovery_aws_flow.svg)
+![How AWS ACM Discovery connects](images/discovery_aws_flow.svg#only-light)
+![How AWS ACM Discovery connects](images/discovery_aws_flow_dark.svg#only-dark)
 
 1. CLM authenticates to AWS with **Access Key ID**/**Secret Access Key** (and **Session Token**, if given); if **Assume Role ARN** is set, it assumes that role first and uses the resulting temporary credentials instead.
 2. For each listed **Region**, it calls `acm:ListCertificates`, then `acm:GetCertificate` for each certificate ARN returned.

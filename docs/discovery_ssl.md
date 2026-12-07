@@ -47,7 +47,8 @@ Scans one or more networks given in CIDR notation (e.g. `10.0.0.0/24`), one per 
 
 ## How it works
 
-![How SSL Discovery connects to a host](images/discovery_ssl_connection_flow.svg)
+![How SSL Discovery connects to a host](images/discovery_ssl_connection_flow.svg#only-light)
+![How SSL Discovery connects to a host](images/discovery_ssl_connection_flow_dark.svg#only-dark)
 
 For each target and port, CLM performs a plain TLS handshake — no credentials or agent on the target host are needed, since it only reads whatever certificate the service already presents on that port:
 

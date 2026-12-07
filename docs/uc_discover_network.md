@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Find every certificate on your network](images/uc_discover_network_flow.svg)
+![Find every certificate on your network](images/uc_discover_network_flow.svg#only-light)
+![Find every certificate on your network](images/uc_discover_network_flow_dark.svg#only-dark)
 
 SSL discovery connects to each host and port and reads the certificate the service presents in the TLS handshake. No agent or credentials are needed on the hosts.
 

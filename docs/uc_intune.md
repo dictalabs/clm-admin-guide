@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Deliver certificates to Intune-managed devices](images/uc_intune_flow.svg)
+![Deliver certificates to Intune-managed devices](images/uc_intune_flow.svg#only-light)
+![Deliver certificates to Intune-managed devices](images/uc_intune_flow_dark.svg#only-dark)
 
 Intune tells each device to enroll with the CLM SCEP profile. CLM asks Intune to validate each SCEP challenge, so only devices Intune sent can enroll. The MDM enrollment profile sets auto-renew and what happens to the certificate on Intune events.
 

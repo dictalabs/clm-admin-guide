@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Import certificates from your CAs](images/uc_ca_inventory_flow.svg)
+![Import certificates from your CAs](images/uc_ca_inventory_flow.svg#only-light)
+![Import certificates from your CAs](images/uc_ca_inventory_flow_dark.svg#only-dark)
 
 CLM asks the CA, through its connector, for the certificates it has issued. CA certificates are marked with a **Root CA** or **Sub CA** badge. When you map the CA or product to a certificate profile, imported certificates renew under that profile.
 

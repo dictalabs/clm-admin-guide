@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Enforce issuance rules and two-person approval](images/uc_policy_approval_flow.svg)
+![Enforce issuance rules and two-person approval](images/uc_policy_approval_flow.svg#only-light)
+![Enforce issuance rules and two-person approval](images/uc_policy_approval_flow_dark.svg#only-dark)
 
 A [certificate profile](certificate_profiles.md) holds the rules. Every request made with the profile is checked against them, and a request that breaks a rule is refused. The profile also sets how many approvals a request needs: none, one or two.
 

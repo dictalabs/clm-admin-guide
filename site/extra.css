@@ -30,20 +30,97 @@
   --md-default-bg-color: #ffffff;
 }
 
-/* ---- Dark scheme ----------------------------------------------------- */
+/* ---- Dark scheme -----------------------------------------------------
+   Slate-900 page with slightly lighter cards (code, tables, admonitions,
+   diagrams) so surfaces separate; body text is soft off-white rather than
+   pure white to cut glare, headings are brighter, links a readable sky blue. */
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: var(--clm-brand-ink);
+  --md-hue: 222;
+
+  --md-primary-fg-color: #0b1220;
   --md-primary-fg-color--light: #1e293b;
-  --md-primary-fg-color--dark: #0b1220;
+  --md-primary-fg-color--dark: #070d18;
   --md-primary-bg-color: #f8fafc;
+  --md-primary-bg-color--light: rgba(248, 250, 252, 0.75);
 
   --md-accent-fg-color: #38bdf8;
-  --md-accent-fg-color--transparent: rgba(56, 189, 248, 0.15);
+  --md-accent-fg-color--transparent: rgba(56, 189, 248, 0.14);
+  --md-accent-bg-color: #0b1220;
 
-  --md-default-bg-color: #0b1220;
+  --md-default-bg-color: #0f172a;
+  --md-default-bg-color--light: rgba(15, 23, 42, 0.7);
   --md-default-fg-color: #e2e8f0;
+  --md-default-fg-color--light: #a8b5c8;
+  --md-default-fg-color--lighter: rgba(168, 181, 200, 0.45);
+  --md-default-fg-color--lightest: rgba(148, 163, 184, 0.18);
 
+  --md-typeset-color: #d4dce8;
   --md-typeset-a-color: #38bdf8;
+
+  --md-code-bg-color: #16213a;
+  --md-code-fg-color: #e2e8f0;
+  --md-code-hl-color: rgba(56, 189, 248, 0.18);
+
+  --md-admonition-bg-color: #131e35;
+  --md-admonition-fg-color: #d4dce8;
+
+  --md-footer-bg-color: #0b1220;
+  --md-footer-bg-color--dark: #070d18;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1,
+[data-md-color-scheme="slate"] .md-typeset h2,
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] .md-typeset h4 {
+  color: #f8fafc;
+}
+
+[data-md-color-scheme="slate"] .md-typeset strong {
+  color: #f1f5f9;
+}
+
+[data-md-color-scheme="slate"] .md-typeset a:hover {
+  color: #7dd3fc;
+}
+
+/* Sidebars: muted links, bright sky-blue for the current page and hover */
+[data-md-color-scheme="slate"] .md-nav__link {
+  color: #b6c2d4;
+}
+[data-md-color-scheme="slate"] .md-nav__link:hover,
+[data-md-color-scheme="slate"] .md-nav__item--nested > .md-nav__link:hover,
+[data-md-color-scheme="slate"] .md-nav__link--active,
+[data-md-color-scheme="slate"] .md-nav__item .md-nav__link--active {
+  color: #38bdf8;
+}
+[data-md-color-scheme="slate"] .md-nav__title {
+  color: #94a3b8;
+}
+
+/* Tables, code and admonitions as slightly raised cards */
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+  background-color: #111c33;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: #f1f5f9;
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) td {
+  border-top-color: rgba(148, 163, 184, 0.14);
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) tr:hover {
+  background-color: rgba(56, 189, 248, 0.06);
+}
+[data-md-color-scheme="slate"] .md-typeset code {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+[data-md-color-scheme="slate"] .md-typeset pre > code {
+  border: none;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details {
+  background-color: var(--md-admonition-bg-color);
 }
 
 /* ==========================================================================

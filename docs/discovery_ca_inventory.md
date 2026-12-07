@@ -78,7 +78,8 @@ Imports the certificates ordered in GlobalSign through a GCC MSSL, GCC ServerSSL
 
 ## How it works
 
-![How CA Inventory Discovery connects](images/discovery_ca_inventory_flow.svg)
+![How CA Inventory Discovery connects](images/discovery_ca_inventory_flow.svg#only-light)
+![How CA Inventory Discovery connects](images/discovery_ca_inventory_flow_dark.svg#only-dark)
 
 1. CLM signs in to the CA with the credentials stored on the selected connector.
 2. It lists the certificates or orders that match the task's filters (issuing CAs, divisions, products, status, look-back period).

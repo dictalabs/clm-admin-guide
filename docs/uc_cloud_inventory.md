@@ -11,7 +11,8 @@
 
 ## How it works
 
-![Inventory cloud certificates](images/uc_cloud_inventory_flow.svg)
+![Inventory cloud certificates](images/uc_cloud_inventory_flow.svg#only-light)
+![Inventory cloud certificates](images/uc_cloud_inventory_flow_dark.svg#only-dark)
 
 CLM signs in to the cloud account with the credentials you give it, lists the certificates, and imports each one. It only sees what those credentials are allowed to read.
 

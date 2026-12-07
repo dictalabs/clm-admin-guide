@@ -2403,7 +2403,8 @@
 <li>The combined target count across all subnets (minus exclusions, × ports) is still capped at 65,536.</li>
 </ul>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="How SSL Discovery connects to a host" src="../images/discovery_ssl_connection_flow.svg" /></p>
+<p><img alt="How SSL Discovery connects to a host" src="../images/discovery_ssl_connection_flow.svg#only-light" />
+<img alt="How SSL Discovery connects to a host" src="../images/discovery_ssl_connection_flow_dark.svg#only-dark" /></p>
 <p>For each target and port, CLM performs a plain TLS handshake — no credentials or agent on the target host are needed, since it only reads whatever certificate the service already presents on that port:</p>
 <ol>
 <li>CLM opens a TLS connection to the host on each of the given <strong>Port(s)</strong>.</li>

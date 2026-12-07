@@ -17,7 +17,8 @@ Click **Discover** to run the scan immediately. Certificates found are imported 
 
 ## How it works
 
-![How GCP Certificate Manager Discovery connects](images/discovery_gcp_flow.svg)
+![How GCP Certificate Manager Discovery connects](images/discovery_gcp_flow.svg#only-light)
+![How GCP Certificate Manager Discovery connects](images/discovery_gcp_flow_dark.svg#only-dark)
 
 1. CLM authenticates to Google Cloud using **Service Account JSON**.
 2. For each combination of **Projects** and **Locations**, it calls `certificates.list`, then `certificates.get` for each certificate returned.

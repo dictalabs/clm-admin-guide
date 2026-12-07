@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Renew, revoke and rekey certificates](images/uc_renew_revoke_flow.svg)
+![Renew, revoke and rekey certificates](images/uc_renew_revoke_flow.svg#only-light)
+![Renew, revoke and rekey certificates](images/uc_renew_revoke_flow_dark.svg#only-dark)
 
 All three actions are on the certificate's detail page. CLM sends the action to the CA that issued the certificate and records it in the certificate's history.
 

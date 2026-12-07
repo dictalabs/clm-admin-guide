@@ -12,7 +12,8 @@
 
 ## How it works
 
-![Find certificates on servers and in Active Directory](images/uc_servers_ad_flow.svg)
+![Find certificates on servers and in Active Directory](images/uc_servers_ad_flow.svg#only-light)
+![Find certificates on servers and in Active Directory](images/uc_servers_ad_flow_dark.svg#only-dark)
 
 Each source uses its own way to read certificates:
 

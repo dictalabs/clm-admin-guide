@@ -19,7 +19,8 @@ Click **Discover** to run the scan immediately. Certificates found are imported 
 
 ## How it works
 
-![How Proxy Discovery connects](images/discovery_proxy_flow.svg)
+![How Proxy Discovery connects](images/discovery_proxy_flow.svg#only-light)
+![How Proxy Discovery connects](images/discovery_proxy_flow_dark.svg#only-dark)
 
 The two modes reach certificates in different ways:
 
