@@ -2259,7 +2259,8 @@
 </ul>
 <p>Click <strong>Discover</strong> to run the scan immediately. Certificates found are imported into <a href="../certificates/">Certificates</a> tagged <code>DISCOVERY IMPORT</code>, and the run is logged to <a href="../audit/">Audit → Discovery Logs</a>.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="How File Scan Discovery works" src="../images/discovery_filescan_flow.svg" /></p>
+<p><img alt="How File Scan Discovery works" src="../images/discovery_filescan_flow.svg#only-light" />
+<img alt="How File Scan Discovery works" src="../images/discovery_filescan_flow_dark.svg#only-dark" /></p>
 <p>CLM walks the given <strong>Path to Scan</strong> directly on its own server (there's no remote host or credentials involved — only a path that exists on the CLM server's filesystem):</p>
 <ol>
 <li>If <strong>Recursive</strong> is on, every subfolder under the path is walked too; otherwise only files directly in that folder are considered.</li>

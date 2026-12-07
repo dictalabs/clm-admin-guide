@@ -2345,7 +2345,8 @@
 <li>Teams already use certbot, acme.sh or cert-manager and want the same flow with your CA.</li>
 </ul>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="Automate web server certificates with ACME" src="../images/uc_acme_flow.svg" /></p>
+<p><img alt="Automate web server certificates with ACME" src="../images/uc_acme_flow.svg#only-light" />
+<img alt="Automate web server certificates with ACME" src="../images/uc_acme_flow_dark.svg#only-dark" /></p>
 <p>The ACME profile gives a directory URL that clients talk to. An External Account Binding (EAB) key ties the client's ACME account to your organization. The client proves it controls the domain with an <strong>http-01</strong> or <strong>dns-01</strong> challenge, then CLM issues the certificate through the profile's CA. The client renews it on its own before it expires.</p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
 <ul>

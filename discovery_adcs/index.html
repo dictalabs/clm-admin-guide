@@ -2264,7 +2264,8 @@
 <p>This is distinct from the <a href="../active_directory/">Active Directory</a> page, which shows certificates CLM has <em>published</em> to AD/LDAP identities rather than certificates <em>discovered</em> from AD.</p>
 </div>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="How AD CS Discovery connects" src="../images/discovery_adcs_flow.svg" /></p>
+<p><img alt="How AD CS Discovery connects" src="../images/discovery_adcs_flow.svg#only-light" />
+<img alt="How AD CS Discovery connects" src="../images/discovery_adcs_flow_dark.svg#only-dark" /></p>
 <ol>
 <li>CLM binds to <strong>Domain Controller</strong> using <strong>Bind User</strong>/<strong>Bind Password</strong> — over TLS if the URL is <code>ldaps://</code>, or upgraded with StartTLS first if <strong>Use StartTLS</strong> is on.</li>
 <li>It searches under <strong>Base DN</strong> for the object types selected in <strong>Scopes</strong>, and reads each matching object's certificate attribute.</li>

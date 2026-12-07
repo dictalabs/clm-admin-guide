@@ -2259,7 +2259,8 @@
 </ul>
 <p>Click <strong>Discover</strong> to run the scan immediately. Certificates found are imported into <a href="../certificates/">Certificates</a> tagged <code>DISCOVERY IMPORT</code>, and the run is logged to <a href="../audit/">Audit → Discovery Logs</a>.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="How GCP Certificate Manager Discovery connects" src="../images/discovery_gcp_flow.svg" /></p>
+<p><img alt="How GCP Certificate Manager Discovery connects" src="../images/discovery_gcp_flow.svg#only-light" />
+<img alt="How GCP Certificate Manager Discovery connects" src="../images/discovery_gcp_flow_dark.svg#only-dark" /></p>
 <ol>
 <li>CLM authenticates to Google Cloud using <strong>Service Account JSON</strong>.</li>
 <li>For each combination of <strong>Projects</strong> and <strong>Locations</strong>, it calls <code>certificates.list</code>, then <code>certificates.get</code> for each certificate returned.</li>

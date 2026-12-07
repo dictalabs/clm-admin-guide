@@ -2258,7 +2258,8 @@
 </ul>
 <p>Click <strong>Discover</strong> to run the scan immediately. Certificates found are imported into <a href="../certificates/">Certificates</a> tagged <code>DISCOVERY IMPORT</code>, and the run is logged to <a href="../audit/">Audit → Discovery Logs</a>.</p>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p><img alt="How Azure Key Vault Discovery connects" src="../images/discovery_azure_flow.svg" /></p>
+<p><img alt="How Azure Key Vault Discovery connects" src="../images/discovery_azure_flow.svg#only-light" />
+<img alt="How Azure Key Vault Discovery connects" src="../images/discovery_azure_flow_dark.svg#only-dark" /></p>
 <ol>
 <li>CLM authenticates to Microsoft Entra ID as the service principal (<strong>Tenant ID</strong>/<strong>Client ID</strong>/<strong>Client Secret</strong>) to get an access token.</li>
 <li>For each listed <strong>Vault URL</strong>, it lists the certificates in that vault, then fetches each one.</li>
