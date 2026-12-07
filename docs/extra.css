@@ -522,3 +522,24 @@ body {
 .md-grid {
   max-width: 96vw;
 }
+
+/* ==========================================================================
+   Link colour in dark mode. Material's primary-colour palette
+   ([data-md-color-primary=black]) sets its own dim link blue (#5e8bde) with
+   higher specificity than the scheme block above, so pin ours here.
+   Links in tables (e.g. the Use Cases overview) are also a little bolder so
+   they read as the main item of each row.
+   ========================================================================== */
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-typeset-a-color: #38bdf8;
+}
+[data-md-color-scheme="slate"] .md-typeset a {
+  color: #38bdf8;
+}
+[data-md-color-scheme="slate"] .md-typeset a:hover,
+[data-md-color-scheme="slate"] .md-typeset a:focus {
+  color: #7dd3fc;
+}
+.md-typeset table:not([class]) td a {
+  font-weight: 600;
+}
