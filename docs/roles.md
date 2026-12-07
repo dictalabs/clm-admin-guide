@@ -60,6 +60,7 @@ The permission tree is organized by module. As of this version, the modules are:
 | Key Management | View, generate, export, delete, modify (cryptographic keys) |
 | Crypto Sources | View, manage |
 | Connectors | View, create, modify, delete, share |
+| Certificate Profiles | View, manage (create, edit, disable, delete [certificate profiles](certificate_profiles.md)) |
 | Protocols | View, manage (SCEP/ACME/EST/CMP profiles) |
 | Compliance Profiles | View (read), manage (create/edit rules and profiles) |
 | CSC Configuration | Governed by the Settings permissions (view/modify) |

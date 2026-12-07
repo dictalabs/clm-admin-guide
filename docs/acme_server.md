@@ -47,8 +47,9 @@ Click **Add ACME Profile** (from any tab) to open the profile form:
 - **Endpoint Name*** — e.g. `acme-prod`.
 - **Directory Path*** — e.g. `/acme/directory`.
 - **Website URL**, **Terms of Service URL**
+- **Certificate profile*** — the [certificate profile](certificate_profiles.md) used for enrollments. The profile decides the CA connector and what is issued. The stricter of the profile's rules and this protocol profile's rules applies. Only profiles that allow the **ACME** channel are listed.
 - **Connector*** — the CA/connector issuing certificates through this profile.
-- **Validity Days** — leave blank to let the CA decide.
+- **Validity Days** — leave empty to use the lifetime the CA's own profile defines.
 - **Status** — Active or Inactive.
 
 **Rate Limits** (leave blank for unlimited)

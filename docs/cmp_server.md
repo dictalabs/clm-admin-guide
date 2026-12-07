@@ -33,11 +33,12 @@ Summary cards show **Total Orders**, **Success Rate**, **Failed Orders**, **Avg 
 1. Click **Add CMP Profile** (top right).
 2. Fill in the form:
 
-    ![Create CMP Profile form](images/navigate_cmp_server_page.png)
+    ![Create CMP Profile form](images/create_cmp_profile_form.png)
 
     - **Name*** — the CMP profile name.
+    - **Certificate profile*** — the [certificate profile](certificate_profiles.md) used for enrollments. The profile decides the CA connector and what is issued. The stricter of the profile's rules and this protocol profile's rules applies. Only profiles that allow the **CMP** channel are listed.
     - **Connector***
-    - **Endpoint Path**
+    - **Endpoint Path** — the CMP server host is configured centrally, so you only set the path.
     - **Description**
     - **Auto Push Config** — automatically push configuration/updates to the CMP endpoint.
     - **Require Manual Approval** — route enrollments through [Approvals](approvals.md).

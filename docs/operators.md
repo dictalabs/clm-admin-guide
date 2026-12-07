@@ -42,7 +42,7 @@ Summary cards show:
 
     ![Create Operator form](images/create_operator_form.png)
 
-    - **Username*** and **Email Address***
+    - **Username*** and **Email Address*** — each email address can belong to only one operator. The check ignores upper and lower case, so `Jane@Example.com` and `jane@example.com` count as the same address.
     - **First Name*** and **Last Name***
     - **Mobile Number*** — includes a country-code selector.
     - **Organization*** and **Role*** — the Role dropdown is populated based on the selected organization.

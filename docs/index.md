@@ -7,8 +7,8 @@
 In modern IT environments, digital certificates are critical for securing communication, authenticating systems and devices, and ensuring data integrity. Managing them manually across many certificate authorities, protocols, and cloud/on-prem stores is complex and risky. Certinium addresses this by offering:
 
 - **Centralized management** — a single interface covering certificate requests, issuance, discovery, renewal, and revocation across every organization you manage.
-- **Automation** — Discovery scans, auto-discovery schedules, protocol-based auto-enrollment (SCEP/ACME/EST/CMP), and MDM (Microsoft Intune) certificate delivery reduce manual work.
-- **Compliance & security** — configurable compliance rules and profiles, an approval workflow for sensitive requests, and a full audit trail (operation, discovery, and API key logs).
+- **Automation** — Discovery scans (network, cloud, and CA inventories such as EJBCA, DigiCert, and GlobalSign), auto-discovery schedules, protocol-based auto-enrollment (SCEP/ACME/EST/CMP), and MDM (Microsoft Intune) certificate delivery reduce manual work.
+- **Compliance & security** — certificate profiles that fix what each CA may issue, configurable compliance rules and profiles, an approval workflow for sensitive requests (one or two approvers), and a full audit trail (operation, discovery, and API key logs).
 - **Visibility & control** — dashboards, reports, and alerts give real-time insight into certificate status, expirations, and usage across every connected system.
 
 This guide is written for **administrators** — the people responsible for configuring organizations, roles, operators, connectors, and the certificate infrastructure itself, as opposed to day-to-day certificate requesters.
@@ -88,12 +88,13 @@ Most of this guide's pages link forward to whatever they depend on, but if you'r
 
 0. *(Optional)* **[Settings](settings.md)** — set your Application Name, Company Name, Application URL, Support Email, and branding before inviting anyone else in.
 1. **[Organizations](organizations.md)** — create at least one organization. Almost everything else in CLM is scoped to one.
-2. **[Connectors](connectors.md)** — add a connector for the CA that will issue your certificates (e.g. EJBCA, Microsoft CA, or Dictalabs CA). If you'll store keys locally rather than in an external HSM/cloud KMS, also add a **Crypto Engine** connector.
-3. **[Crypto Sources](crypto_sources.md)** — create a store (software, PKCS#11, AWS KMS, or Azure Key Vault) on top of that Crypto Engine connector.
-4. **[Key Management](key_management.md)** — generate a key pair on that crypto source.
-5. **[Certificate Requests](certificate_requests.md)** — generate a CSR against that key.
-6. **[Approvals](approvals.md)** — if the request needs approval, approve it here.
-7. **[Certificates](certificates.md)** — issue the certificate against your approved request and CA connector.
+2. **[Connectors](connectors.md)** — add a connector for the CA that will issue your certificates (e.g. EJBCA, Microsoft CA, Dictalabs CA, DigiCert, Sectigo, or GlobalSign). If you'll store keys locally rather than in an external HSM/cloud KMS, also add a **Crypto Engine** connector.
+3. **[Certificate Profiles](certificate_profiles.md)** — create a profile on that CA connector. The profile decides what the CA issues (product, validity, key types, allowed domains) and how many approvals a request needs. Microsoft CA connectors can be used without a profile.
+4. **[Crypto Sources](crypto_sources.md)** — create a store (software, PKCS#11, AWS KMS, or Azure Key Vault) on top of that Crypto Engine connector.
+5. **[Key Management](key_management.md)** — generate a key pair on that crypto source.
+6. **[Certificate Requests](certificate_requests.md)** — generate a CSR against that key and choose the certificate profile.
+7. **[Approvals](approvals.md)** — if the request needs approval, approve it here.
+8. **[Certificates](certificates.md)** — issue the certificate against your approved request.
 
 Once that end-to-end flow works, you're ready to explore the rest of the guide: [Discovery](discovery.md) to find certificates that already exist in your environment, the [Protocols](scep_server.md) pages to let clients and devices enroll automatically instead of requesting through the UI, and [Roles](roles.md) / [Operators](operators.md) to bring in the rest of your team.
 

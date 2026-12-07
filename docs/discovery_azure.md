@@ -2,7 +2,7 @@
 
 Lists certificates from one or more Azure Key Vaults using a service-principal credential.
 
-From the sidebar, select **Discovery → Azure**.
+From the sidebar, select **Discovery Profiles**, click **New discovery profile**, and choose **Cloud → Azure**.
 
 ![Azure Discovery](images/discovery_azure_form.png)
 

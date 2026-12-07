@@ -2,7 +2,7 @@
 
 Logs in to Unix/Linux hosts over SSH and walks standard certificate directories.
 
-From the sidebar, select **Discovery → SSH**.
+From the sidebar, select **Discovery Profiles**, click **New discovery profile**, and choose **Network → SSH**.
 
 ![SSH Discovery](images/discovery_ssh_form.png)
 

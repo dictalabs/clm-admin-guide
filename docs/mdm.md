@@ -41,6 +41,7 @@ From the sidebar, select **MDM → Enrollment Profiles**.
     - **Protocol** — e.g. SCEP.
     - **Certificate Type** — e.g. Device Identity.
     - **SCEP Profile** — the [SCEP profile](scep_server.md) used for enrollment.
+    - **Certificate profile** — read-only. It follows the [certificate profile](certificate_profiles.md) of the bound SCEP or EST configuration. To change it, edit that SCEP or EST profile.
     - **CA Connector**, **Intune Connector** — which connectors provide the CA and Intune integration.
     - **Auto-Renew Before Expiry** — toggle automatic renewal.
 

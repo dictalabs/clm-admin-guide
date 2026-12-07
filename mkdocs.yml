@@ -73,11 +73,33 @@ copyright: "© 2026 Dictalabs. All rights reserved."
 nav:
   - Home: index.md
   - Install CLM: install.md
+  - Use Cases:
+      - Overview: use_cases.md
+      - Inventory and Visibility:
+          - Find Every Certificate on Your Network: uc_discover_network.md
+          - Import Certificates from Your CAs: uc_ca_inventory.md
+          - Inventory Cloud Certificates: uc_cloud_inventory.md
+          - Find Certificates on Servers and in AD: uc_servers_ad.md
+      - Issuance and Policy:
+          - Issue a TLS Certificate from Your Private CA: uc_private_tls.md
+          - Order a Public TLS Certificate: uc_public_tls.md
+          - Enforce Issuance Rules and Approval: uc_policy_approval.md
+          - Renew, Revoke and Rekey Certificates: uc_renew_revoke.md
+      - Automated Enrollment:
+          - Automate Web Server Certificates with ACME: uc_acme.md
+          - Enroll Network Devices with SCEP: uc_scep.md
+          - Enroll IoT and Industrial Devices with EST: uc_est.md
+          - Enroll Devices with CMP: uc_cmp.md
+          - Deliver Certificates to Intune Devices: uc_intune.md
+      - Monitoring and Compliance:
+          - Get Alerted Before Certificates Expire: uc_expiry_alerts.md
+          - Check Certificates Against Your Policy: uc_compliance.md
   - RBAC:
     - Organizations: organizations.md
     - Roles: roles.md
     - Operators: operators.md
   - Connectors: connectors.md
+  - Certificate Profiles: certificate_profiles.md
   - Crypto Sources: crypto_sources.md
   - Key Management: key_management.md
   - Certificate Requests: certificate_requests.md
@@ -94,6 +116,7 @@ nav:
     - AWS ACM Discovery: discovery_aws.md
     - Azure Key Vault Discovery: discovery_azure.md
     - GCP Certificate Manager Discovery: discovery_gcp.md
+    - CA Inventory Discovery: discovery_ca_inventory.md
   - Protocols:
     - SCEP Server: scep_server.md
     - ACME Server: acme_server.md

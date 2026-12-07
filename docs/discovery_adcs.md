@@ -2,7 +2,7 @@
 
 Enumerates user, computer, service, and CA-issued certificates from Active Directory over LDAP.
 
-From the sidebar, select **Discovery → AD CS**.
+From the sidebar, select **Discovery Profiles**, click **New discovery profile**, and choose **Network → AD CS**.
 
 ![AD CS Discovery](images/discovery_adcs_form.png)
 

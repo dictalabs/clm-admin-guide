@@ -2,7 +2,7 @@
 
 Scans hosts for SSL/TLS certificates presented on their listening ports.
 
-From the sidebar, select **Discovery → SSL**.
+From the sidebar, select **Discovery Profiles**, click **New discovery profile**, and choose **Network → SSL**.
 
 ![SSL Discovery](images/discovery_ssl_form.png)
 

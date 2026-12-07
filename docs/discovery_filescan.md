@@ -2,7 +2,7 @@
 
 Scans the local filesystem on the CLM server for certificate files.
 
-From the sidebar, select **Discovery → File Scan**.
+From the sidebar, select **Discovery Profiles**, click **New discovery profile**, and choose **Network → File Scan**.
 
 ![File Scan Discovery](images/discovery_filescan_form.png)
 

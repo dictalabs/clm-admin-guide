@@ -29,20 +29,25 @@ The detail dialog shows **Action**, **Target**, **Date/Time**, **Status**, and a
 
 ## Discovery Logs
 
-Every [Discovery](discovery.md) scan that has run.
+Every run of every [discovery profile](discovery.md). Each run has its own row, so a task that runs on a schedule shows one row per run.
 
 From the sidebar, select **Audit → Discovery Logs**.
 
 ![Discovery Logs overview](images/Discovery_logs_overview.png)
 
+Use **Search** and the **Source** filter to narrow the list. **New discovery** opens [Discovery Profiles](discovery.md) to create a task.
+
 | Column | Description |
 |---|---|
 | Name | The discovery task's name. |
-| Type | Which discovery type ran (SSL, SSH, AWS, etc.). |
-| Date | When the scan ran. |
-| Timeout (s) | The configured timeout for that run. |
-| Status | Scan outcome. |
-| Actions | View details or results. |
+| Type | Which discovery source ran (SSL, SSH, AWS, EJBCA, GlobalSign, etc.). |
+| Started | When the run started. |
+| Duration | How long the run took. |
+| Triggered by | Who or what started the run. |
+| Status | **Pending**, **Running**, **Completed**, **Failed**, or **Cancelled**, with the counts **Found**, **Errors** and **Unreachable**. A running scan shows its progress. |
+| Actions | Open the run's **Log Details**. |
+
+**Log Details** shows the run's name, type, trigger, who triggered it, start and finish times, duration, counts, its **Input parameters**, and its **Results**.
 
 ## API Key Logs
 

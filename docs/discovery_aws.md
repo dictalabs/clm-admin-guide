@@ -2,7 +2,7 @@
 
 Lists certificates in AWS Certificate Manager across the given regions.
 
-From the sidebar, select **Discovery → AWS**.
+From the sidebar, select **Discovery Profiles**, click **New discovery profile**, and choose **Cloud → AWS**.
 
 ![AWS Discovery](images/discovery_aws_form.png)
 

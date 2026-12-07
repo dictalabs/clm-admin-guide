@@ -2,7 +2,7 @@
 
 Inventories certificates seen via a corporate proxy, either by tunneling a TLS handshake through it or by querying the proxy vendor's own API.
 
-From the sidebar, select **Discovery → Proxy**.
+From the sidebar, select **Discovery Profiles**, click **New discovery profile**, and choose **Network → Proxy**.
 
 ![Proxy Discovery](images/discovery_proxy_form.png)
 

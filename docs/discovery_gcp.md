@@ -2,7 +2,7 @@
 
 Lists certificates from Google Cloud Certificate Manager across the given projects.
 
-From the sidebar, select **Discovery → GCP**.
+From the sidebar, select **Discovery Profiles**, click **New discovery profile**, and choose **Cloud → GCP**.
 
 ![GCP Discovery](images/discovery_gcp_form.png)
 

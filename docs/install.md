@@ -1,759 +1,237 @@
 # **CLM Deployment Guide**
 
-This guide provides a step-by-step walkthrough for installing **CLM** on an in-house server. The installation process is automated through a setup script but requires administrator input and consent at various stages. Follow this guide carefully to ensure a successful installation.
+This guide explains how to install **CLM** on a Linux server using the **Certinium Package**. The package includes the `clm.sh` wizard, which installs the prerequisites, asks for your URLs, database and admin account, writes all configuration files, and starts the services. You only need to answer the wizard's questions.
 
 ---
 
-## **Install on Single Evaluation Server**
-### **1. Minimum Requirements**
+## **1. Minimum Requirements**
 
+| Resource | Specification |
+| --- | --- |
+| **Operating System** | Ubuntu or Debian (apt) · RHEL, Rocky Linux, AlmaLinux, CentOS Stream, Oracle Linux or Fedora (dnf/yum) |
+| **CPU** | 8 cores |
+| **Memory (RAM)** | 16 GB |
+| **Disk Space** | 200 GB |
+| **Access** | A user with `sudo` rights |
 
-| Resource              | Specification      |
-| --------------------- | ------------------ |
-| **Operating System**  | Ubuntu 24.04.1 LTS |
-| **CPU**               | 8 cores            |
-| **Memory (RAM)**      | 16 GB              |
-| **Disk Space**        | 200 GB             |
-| **Required Software** | Docker, NGINX      |
-
----
-
-### **2. Pre-Requisites Setup**
-
-Before deploying CLM, ensure that the following tools and configurations are set up.
-
-#### **Step 1: Install zip**
-
-`sudo apt update && sudo apt install unzip -y`
-
-#### **Step 2: Unzip CLM Package**
-
-Unzip the deployment package provided by your administrator.
-
-`unzip clm-package-v1.0.zip`
+Docker, Docker Compose, Nginx, Certbot, curl and openssl don't need to be installed in advance. The wizard installs them.
 
 ---
 
-### **3. Docker Installation**
+## **2. Package Contents**
 
-The CLM backend and frontend run as Docker containers. Follow the steps below to install Docker.
-
-#### **Step 3.1: Add Docker’s Official GPG Key**
-
-`sudo apt-get update`
-`sudo apt-get install ca-certificates curl`
-`sudo install -m 0755 -d /etc/apt/keyrings`
-`sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc`
-`sudo chmod a+r /etc/apt/keyrings/docker.asc`
-#### **Step 3.2: Add Docker Repository**
-
-`echo \   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \   https://download.docker.com/linux/ubuntu \   $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \   sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
-`sudo apt-get update`
-
-#### **Step 3.3: Install Docker Engine and Compose**
-
-`sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y`
-
-#### **Step 3.4: Allow Docker to Run Without Sudo**
-
-`sudo groupadd docker`
-`sudo usermod -aG docker $USER`
-`newgrp docker`
-
----
-
-### **4. Install NGINX**
-
-Install and configure **NGINX** as a reverse proxy for your CLM services.
-
-`sudo apt install nginx -y`
-
----
-
-### **5. DNS Configuration**
-
-Create the following **DNS entries** for your CLM environment (replace YOURDOMAIN.com with your actual domain):
-
-`scep.YOURDOMAIN.com`
-
-`cmp.clm.YOURDOMAIN.com `
-
-`acme.YOURDOMAIN.com`
-
-`api.clm.YOURDOMAIN.com `
-
-`app.clm.YOURDOMAIN.com`
-
-`est.YOURDOMAIN.com`
-
----
-
-### **6. NGINX Configuration**
-
-### **Step 6.1: Configure NGINX Sites**
-
-- Sample NGINX configuration files are provided in the NGINX-Sample-Files directory.
-    
-- Copy them to /etc/nginx/sites-available/.
-    
-
-`sudo cp NGINX-Sample-Files/* /etc/nginx/sites-available/`
-
-- Edit each file and replace all instances of YOURDOMAIN with your actual domain.
-    
-- Create symbolic links to enable the sites:
-    
-
-`sudo ln -s /etc/nginx/sites-available/scep.YOURDOMAIN.com /etc/nginx/sites-enabled`
-
-`sudo ln -s /etc/nginx/sites-available/cmp.clm.YOURDOMAIN.com /etc/nginx/sites-enabled`
-
-`sudo ln -s /etc/nginx/sites-available/acme.YOURDOMAIN.com /etc/nginx/sites-enabled`
-
-`sudo ln -s /etc/nginx/sites-available/api.clm.YOURDOMAIN.com /etc/nginx/sites-enabled`
-
-`sudo ln -s /etc/nginx/sites-available/app.clm.YOURDOMAIN.com /etc/nginx/sites-enabled`
-
-`sudo ln -s /etc/nginx/sites-available/est.YOURDOMAIN.com /etc/nginx/sites-enabled`
-
-
----
-
-### **7. SSL Certificates Setup (Let’s Encrypt)**
-
-#### **Step 7.1: Install Certbot**
-
-`sudo apt install certbot python3-certbot-nginx -y`
-
-#### **Step 7.2: Generate SSL Certificates**
-
-Run the following commands for each domain:
-
-`sudo certbot certonly --standalone -d scep.YOURDOMAIN.com`
-
-`sudo certbot certonly --standalone -d cmp.clm.YOURDOMAIN.com`
-
-`sudo certbot certonly --standalone -d acme.YOURDOMAIN.com`
-
-`sudo certbot certonly --standalone -d api.clm.YOURDOMAIN.com`
-
-`sudo certbot certonly --standalone -d app.clm.YOURDOMAIN.com`
-
-`sudo certbot certonly --standalone -d est.YOURDOMAIN.com`
-
-#### **Step 7.3: Verify and Enable NGINX**
-
-`sudo nginx -t sudo service nginx start`
-
----
-
-### **8. CLM Deployment**
-
-#### **Step 8.1: Frontend (Web Application)**
-
-1. Navigate to the **clm-web-app** directory:
-    
-    `cd clm-package-v1.0/clm-package-evaluation/clm-web-app`
-    
-2. Update the config.json file with your **Backend API URL** (e.g., https://api.clm.YOURDOMAIN.com).
-    
-3. Pull and start the containers:
-    
-    `docker compose pull docker compose up -d`
-    
-
----
-
-#### **Step 8.2: Backend (Server Application)**
-
-1. Navigate to the **clm-server** directory:
-    
-    `cd clm-package-v1.0/clm-package-evaluation/clm-server`
-    
-2. Edit the .env file to configure:
-    
-    - **URLs** for frontend, backend, and EJBCA
-        
-    - **Keycloak** authentication
-        
-    - **SMTP server** for email notifications
-        
-3. Pull and start backend containers:
-    
-    `docker compose pull docker compose up -d`
-    
-
----
-
-### **9. Verification**
-
-After deployment:
-
-- Access **CLM UI** at:  
-    https://app.clm.YOURDOMAIN.com
-
-## **Production Deployment**
-
-### 1. Pre-Requisites
-In order to deploy CLM on cloud following pre-requisites should be kept in mind.
-
-- 6 DNS URL Entries for Frontend and Backend APIs.
-    
-- Application Load Balancers with SSL Offloading Capabilities
-    
-- SSL Certificates
-    
-- We will use [Example Domain](http://example.com/) as Domain name as reference for this deployment guide.
-    
-- One or more Frontend Servers (with Linux OS like Ubuntu and docker engine) needed behind the Application Load Balancer.
-    
-- One or more Backend Servers (with Linux OS like Ubuntu and docker engine and each backend server will run CLM API, ACME, SCEP, EST, CMP, Redis, Celery Worker, Celery Beat services) needed behind the Application Load Balancer.
-    
-- Postgres DB Cluster (or atleast one instance that will be used by Backend Servers)
-    
-- VPC/VNet on cloud service provider e.g., AWS/Azure/GCP (This guide is a generic guide for deployment)
-    
-- Each backend server and frontend server requires Docker Engine because frontend app and backend services would run inside Docker Containers.
-    
-
-### 2. License
-
-A license file issue by product owner will be required for each separate backend server.
-
-Each backend server will be running
-
-- CLM API,
-- ACME,
-- SCEP,
-- EST,
-- CMP,
-- Redis Cache,
-- Celery Worker,
-- Celery Beat
-
-No license required for Postgresql Database instance or Frontend. License is required only for CLM API service to run.
-
-### 3. VPC/VNet Creation on Cloud
-
-First of all on any cloud you will first have to create a project on GCP/Hetzner or VPC/VNET on AWS/Azure
-
-Yes — AWS now gives you an option to **automatically create a VPC** with **public and private subnets across multiple Availability Zones** using its **VPC Wizard** or the **“VPC with subnets”** template.
-
-Here’s how you can use that **automatic deployment option** instead of creating everything manually.
-
----
-
-### 4. **Automatic VPC Creation (Recommended for Quick Setup)**
-AWS Cloud is being used as example in the below installation steps.  You may generalize it based on your preferred cloud service provider
-
-#### Steps (AWS Console)
-
-1. **Open AWS Management Console** → Go to **VPC Dashboard**  
-    🔗 [https://console.aws.amazon.com/vpc](https://console.aws.amazon.com/vpc "https://console.aws.amazon.com/vpc")
-    
-2. In the left menu, click **Your VPCs** → then click **Create VPC**.
-    
-3. **Select “VPC and more”** (⚙️ this enables the wizard to create subnets, route tables, IGW, and optionally NAT Gateway automatically).
-    
-4. Under **Resources to create**, you’ll see:
-    
-    - VPC
-        
-    - 2 Availability Zones
-        
-    - Public and Private subnets
-        
-    - Internet Gateway
-        
-    - NAT Gateway (optional)
-        
-5. Configure the options:
-    
-    - **Name tag:** `my-vpc`
-        
-    - **IPv4 CIDR block:** `10.0.0.0/16`
-        
-    - **Number of Availability Zones:** `2`
-        
-    - **Number of public subnets:** `2`
-        
-    - **Number of private subnets:** `2`
-        
-    - **NAT gateways:** Choose “None” if you don’t need outbound internet access for private subnets, or “1 per AZ” for redundancy.
-        
-6. Optionally:
-    
-    - Keep **DNS hostnames** and **DNS resolution** enabled.
-        
-    - Review **CIDR allocations** for each subnet (AWS auto-assigns /24s, e.g. 10.0.0.0/24, 10.0.1.0/24, etc.).
-        
-7. Click **Create VPC**.
-    
-
----
-
-What AWS Automatically Creates
-
-|                            |                                    |                                           |
-| -------------------------- | ---------------------------------- | ----------------------------------------- |
-| Resource                   | Example Name                       | Purpose                                   |
-| **VPC**                    | `my-vpc`                           | 10.0.0.0/16 network                       |
-| **Public Subnets**         | `PublicSubnet1`, `PublicSubnet2`   | For internet-facing resources             |
-| **Private Subnets**        | `PrivateSubnet1`, `PrivateSubnet2` | For internal workloads                    |
-| **Route Tables**           | `PublicRT`, `PrivateRT`            | Auto-routed accordingly                   |
-| **Internet Gateway**       | `my-vpc-igw`                       | For public subnet internet access         |
-| **NAT Gateway (optional)** | `my-vpc-natgw`                     | For outbound traffic from private subnets |
-
----
-
-**Result**
-
-In under a minute, AWS deploys a **fully working VPC network** with two public and two private subnets across two AZs, including routing and gateways.
-
-Similarly you can create any VNet on Azure or VPC on GCP or cloud service provider of your choice.
-
-### 5. Application Load Balancer
-
-#### Requirements
-
-1 Application Load Balancer required in public subnet for 1 DNS URL of Frontend
-
-[app.clm.example.com](http://test.app.clm.dictalabs.com/ "http://test.app.clm.dictalabs.com").
-
-5 Application Load Balancers required in public subnet for 5 DNS URLs
-
-[api.clm.example.com](http://test.api.clm.dictalabs.com/ "http://test.api.clm.dictalabs.com").
-
-[acme.clm.example.com](http://test.acme.clm.dictalabs.com/ "http://test.acme.clm.dictalabs.com").
-
-[scep.clm.example.com](http://test.scep.clm.dictalabs.com/ "http://test.scep.clm.dictalabs.com").
-
-[est.clm.example.com](http://test.est.clm.dictalabs.com/ "http://test.est.clm.dictalabs.com").
-
-[cmp.clm.example.com](http://test.cmp.clm.dictalabs.com/ "http://test.cmp.clm.dictalabs.com").
-
-Create 6 Application Load Balancers and 6 Target Groups
-
-|                                                                                                   |                               |                              |
-| ------------------------------------------------------------------------------------------------- | ----------------------------- | ---------------------------- |
-| **DNS**                                                                                           | **Application Load Balancer** | **Target Group**             |
-| [app.clm.example.com](http://test.app.clm.dictalabs.com/ "http://test.app.clm.dictalabs.com").    | Frontend ALB                  | Frontend Target Group        |
-| [api.clm.example.com](http://test.api.clm.dictalabs.com/ "http://test.api.clm.dictalabs.com").    | Backend CLM API               | Backend CLM API Target Group |
-| [acme.clm.example.com](http://test.acme.clm.dictalabs.com/ "http://test.acme.clm.dictalabs.com"). | Backend ACME API              | Backend ACME API             |
-| [scep.clm.example.com](http://test.scep.clm.dictalabs.com/ "http://test.scep.clm.dictalabs.com"). | Backend SCEP API              | Backend SCEP API             |
-| [est.clm.example.com](http://test.est.clm.dictalabs.com/ "http://test.est.clm.dictalabs.com").    | Backend EST API               | Backend EST API              |
-| [cmp.clm.example.com](http://test.cmp.clm.dictalabs.com/ "http://test.cmp.clm.dictalabs.com").    | Backend CMP API               | Backend CMP API              |
-
-#### Firewall/Security Groups
-
-Allow TCP port 5432 from Backend Server IP network like 10.0.0.0/16
-
-### Target Groups
-
-Define 6 Target Groups for 6 URLs
-
-### Frontend Target Group
-
-As shown in Diagram frontend
-
-Targets = Frontend Server
-
-Port = 8080
-
-Health Check Path
-
-/login/health
-
-### 6. Backend CLM API Target Group
-
-As shown in Diagram Backend Server runs clm api service.
-
-Targets = All CLM Backend Servers
-
-Port = 8000
-
-Health Check Path
-
-/health
-
-#### Backend ACME API
-
-As shown in Diagram Backend Server runs acme service.
-
-Targets = All CLM Backend Servers
-
-Port = 8001
-
-Health Check Path
-
-/health
-
-#### Backend SCEP API
-
-As shown in Diagram Backend Server runs scep service.
-
-Targets = All CLM Backend Servers
-
-Port = 8002
-
-Health Check Path
-
-/health
-
-#### Backend EST API
-
-As shown in Diagram Backend Server runs est service.
-
-Targets = All CLM Backend Servers
-
-Port = 8003
-
-Health Check Path
-
-/health
-
-#### Backend CMP API
-
-As shown in Diagram Backend server runs cmp service.
-
-Targets = All CLM Backend Servers
-
-Port = 18080
-
-Health Check Path
-
-/health
-
-### 7. Endpoint URLs
-
-Note Down the Endpoint URLs of Application Load Balancers.
-
-DNS Entries
-
-Create 6 DNS entries on your DNS registrar (e.g., godaddy, namecheap)
-
-|                                                                                                   |                                           |
-| ------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| **DNS CNAME**                                                                                     | **Endpoint of Application Load Balancer** |
-| [app.clm.example.com](http://test.app.clm.dictalabs.com/ "http://test.app.clm.dictalabs.com").    | Endpoint DNS name of Frontend ALB         |
-| [api.clm.example.com](http://test.api.clm.dictalabs.com/ "http://test.api.clm.dictalabs.com").    | Endpoint DNS name of Backend CLM API ALB  |
-| [acme.clm.example.com](http://test.acme.clm.dictalabs.com/ "http://test.acme.clm.dictalabs.com"). | Endpoint DNS name of Backend ACME API     |
-| [scep.clm.example.com](http://test.scep.clm.dictalabs.com/ "http://test.scep.clm.dictalabs.com"). | Endpoint DNS name of Backend SCEP API     |
-| [est.clm.example.com](http://test.est.clm.dictalabs.com/ "http://test.est.clm.dictalabs.com").    | Endpoint DNS name of Backend EST API      |
-| [cmp.clm.example.com](http://test.cmp.clm.dictalabs.com/ "http://test.cmp.clm.dictalabs.com").    | Endpoint DNS name of Backend CMP API      |
-
-OR
-
-In case your Application Load Balancers use Public IP addresses instead of DNS names.
-
-|                                                                                                   |                                           |
-| ------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| **DNS A record**                                                                                  | **Endpoint of Application Load Balancer** |
-| [app.clm.example.com](http://test.app.clm.dictalabs.com/ "http://test.app.clm.dictalabs.com").    | Public IP Address of Frontend ALB         |
-| [api.clm.example.com](http://test.api.clm.dictalabs.com/ "http://test.api.clm.dictalabs.com").    | Public IP Address of Backend CLM API ALB  |
-| [acme.clm.example.com](http://test.acme.clm.dictalabs.com/ "http://test.acme.clm.dictalabs.com"). | Public IP Address of Backend ACME API     |
-| [scep.clm.example.com](http://test.scep.clm.dictalabs.com/ "http://test.scep.clm.dictalabs.com"). | Public IP Address of Backend SCEP API     |
-| [est.clm.example.com](http://test.est.clm.dictalabs.com/ "http://test.est.clm.dictalabs.com").    | Public IP Address of Backend EST API      |
-| [cmp.clm.example.com](http://test.cmp.clm.dictalabs.com/ "http://test.cmp.clm.dictalabs.com").    | Public IP Address of Backend CMP API      |
-
-### 8. Postgres Database Setup
-
-For Postgres Setup create a DB instance with a
-
-- clm user
-    
-- clm password
-    
-- clm db
-    
-- Firewall/Security Group allowed ports = TCP 5432
-    
-
-Note:
-
-In this guide we will use
-
-clm_user,
-
-clm_password,
-
-clm_db and
-
-default Postgres port 5432
-
-If your cloud provider just creates a postgres instance with default username postgres, database postgres with some password you set. Then you will have to install a psql client on your machine or a cloud server.
-
-#### DB User and DB Creation
-
- Step-by-Step (via `psql`)
-
- 1. Connect to your PostgreSQL server as an admin (e.g., `postgres` or master user)
-
-	`psql -h psql -h database-instance-IP-addres -U postgres -d postgres -U postgres`
-
-	 by default postgres db instance has a default user 'postgres'
-
-2. Create the database
-
-	 `CREATE DATABASE clm_db;`
-
-3. Create the user and assign password
-
-	`CREATE USER clm_user WITH PASSWORD 'clm_password';`
-
-4. Grant privileges on the database
-
-	 `GRANT ALL PRIVILEGES ON DATABASE clm_db TO clm_user;`
-
- 5. (Optional but Recommended) Make `clm_user` the owner of that database
-
-	 `ALTER DATABASE clm_db OWNER TO clm_user;`
-
- 6. Verify
-
-List Databases
-
-`\l`
-
- List roles/users:
-
-`\du`
-
- 7. Exit `psql` 
-
-	`\q`
-
-Now test login
-
- From CLI:
-
-`psql -h database-instance-IP-addres -U clm_user -d clm_db`
-
-Enter password for example in this guide we are using “clm_password”.
-
-### 9. Frontend Server Deployment
-
-System Requirements
-
-- OS = Ubuntu 24.04LTS or Ubuntu 22.04LTS
-    
-- vCPUs = 2
-    
-- Memory = 4GB
-    
-- Storage = 10GB
-    
-- Firewall/Security Group allowed ports = SSH, TCP port 8080
-    
-
-### 10. High Availability
-
-It is recommended to have atleast two frontend servers in different availability zones on (Cloud Service Provider of your choice) for hight availability.  
-  
-### Pre-requisite Configuration
-
-On each Frontend Ubuntu Server  
-Install Docker using
+Unzip the package on the server and open the folder:
 
 ```bash
-########## INSTALLATION############
-# https://docs.docker.com/engine/install/ubuntu/
-
-# Step-1:
-# Add Docker's official GPG key:
-sudo apt-get update
-sudo apt-get install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-
-# Add the repository to Apt sources:
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
-  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
-  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-sudo apt-get update
-
-# Step-2:
-sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-
-##### After Installation #######
-
-### Run docker commands without sudo
-# https://docs.docker.com/engine/install/linux-postinstall/
-
-sudo groupadd docker
-# Add user to docker group
-sudo usermod -aG docker $USER
+sudo apt update && sudo apt install unzip -y     # or: sudo dnf install unzip -y
+unzip Certinium-package.zip
+cd CLM-package
+chmod +x clm.sh get-machine-id.sh
 ```
 
+| File / folder | Purpose |
+| --- | --- |
+| `clm.sh` | The install and management wizard |
+| `get-machine-id.sh` | Reads the machine ID needed for the licence |
+| `docker-compose.registry.yml` | Backend services (protocol servers and the local database are optional profiles) |
+| `docker-compose.web.yml` | Frontend (web app) |
+| `templates/` | Templates for `.env`, `config.json` and the Nginx sites |
+| `images/` | Image archives for the backend and frontend, and `SHA256SUMS` |
+| `docs/` | Release notes |
 
-Install zip
+The wizard also creates these files and folders:
 
-`apt install zip -y`
+| Generated | Purpose |
+| --- | --- |
+| `.env` | Backend settings and secrets (`chmod 600`). **Do not share this file.** |
+| `config/config.json` | Frontend configuration |
+| `nginx/` | Nginx site files, installed in `/etc/nginx` as `clm-<host>` |
+| `backups/` | Database backups taken before each update |
 
-### 11. Backend Server Deployment
+---
 
-System Requirements
+## **3. DNS Entries**
 
-- OS = Ubuntu 24.04LTS or Ubuntu 22.04LTS
-    
-- vCPUs = 4
-    
-- Memory = 8GB
-    
-- Storage = 15GB
-    
-- Firewall/Security Group allowed ports = SSH, TCP ports 8000, 8001, 8002, 8003, 18080
+Each CLM service needs its own hostname. Create DNS records that point to this server for:
 
-### 12. High Availability
+| Service | Example hostname | Required |
+| --- | --- | --- |
+| API | `api.clm.example.com` | Yes |
+| Web app | `clm.example.com` or `app.clm.example.com` | Yes |
+| ACME | `acme.clm.example.com` | Only if you enable ACME |
+| SCEP | `scep.clm.example.com` | Only if you enable SCEP |
+| EST | `est.clm.example.com` | Only if you enable EST |
+| CMP | `cmp.clm.example.com` | Only if you enable CMP |
 
-It is recommended to have at least two backend servers in different availability zones on (Cloud Service Provider of your choice) for high availability.
+!!! warning "API and web app hostnames must match"
+    The API and web app hostnames must be the same apart from an `api` (or `app`) label. For example, API `api.clm.example.com` works with app `clm.example.com` or `app.clm.example.com`.
 
-#### Pre-requisite Configuration
+    If they don't match (for example API `api.clm.example.com` with app `portal.example.com`), you can log in, but every save, create or delete in the web app fails with `403 CSRF_FAILED`. The wizard checks this and suggests matching pairs.
 
-On each backend Ubuntu Server  
-Install Docker using
+If you'll use **Let's Encrypt** certificates, the DNS records must already point to the server's public IP before you run the install.
+
+---
+
+## **4. Get the Licence**
+
+The licence is bound to the server's machine ID. Get it first:
 
 ```bash
-########## INSTALLATION############
-# https://docs.docker.com/engine/install/ubuntu/
-
-# Step-1:
-# Add Docker's official GPG key:
-sudo apt-get update
-sudo apt-get install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
-
-# Add the repository to Apt sources:
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
-  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
-  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-sudo apt-get update
-
-# Step-2:
-sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-
-##### After Installation #######
-
-### Run docker commands without sudo
-# https://docs.docker.com/engine/install/linux-postinstall/
-
-sudo groupadd docker
-# Add user to docker group
-sudo usermod -aG docker $USER
+sudo ./get-machine-id.sh
 ```
 
+The script prints the machine ID and saves it in `machine-id.txt`. Send this file to Dictalabs Support (support@dictalabs.com) to get your licence file.
 
-Install unzip
-
-`apt install unzip -y`
-
-### 13. Register Servers to Target Groups
-
-Register Servers to Target Groups of ALBs (Application Load Balancers)
-
-Register frontend servers to Frontend Target Group.
-
-Register all backend servers in each Backend Target Group. Same backend servers will be part of all Backend Target Groups.
-
-### 14. Frontend Server Application Configuration
-
-#### CLM Web App Package
-
-Copy clm-package-v1.0.zip to server for example in /home/clm-frontend using SCP with any tool like winSCP.
-
-unzip clm-package-v1.0.zip
-
-go to directory clm-package-v1.0/clm-package-production/clm-web-app
-
-#### Environment Variables
-
-edit config.json and write backend api domain.
-
-```{ "API_BASE_URL": "https://api.clm.example.com/api/v1", "PUBLIC_API_BASE_URL": "https://api.clm.example.com" }`
-
-run the following command
-
-`docker compose up -d`
-
-The docker container will start working.
-
-The backend services docker container will start working. You can verify as well.
-
-`docker ps -a`
-
-To view logs of a backend service you can use following command and to stop view logs you will use **ctrl+c**
-
-`docker logs -f clm-web-app`
-
-### 14. Backend Server Application Configuration
-
-### CLM Server Package
-
-Copy clm-package-v1.0.zip to server for example in /home/clm-backend using SCP with any tool like winSCP.
-
-unzip clm-package-v1.0.zip
-
-go to directory clm-package-v1.0/clm-package-production/clm-server
-
-### Licensing
-
-`sudo su chmod u+x ./get-system-uuid.sh`
-
-You will get system-uuid like this
-
-**OS ID: deff8676-a68f-4662-a30b-c7485e3e3ff9**  
-**Share this OS ID with Dictalabs to acquire license file for this deployment.**
-
-Share this OS ID with Dictalabs Support (support@dictalabs.com) to acquire license file **license.lic.xml** for this server and copy license file in the same directory.
-
-#### Environment Variables
-
-edit .env and set Environment variables.
-
-Set Postgres DB URL
-
-for example we are using here Postgres endpoint dns name as
-
-[pg-db.ch826uia61kw.eu-west-2.rds.amazonaws.com](http://pg-db.ch826uia61kw.eu-west-2.rds.amazonaws.com/ "http://pg-db.ch826uia61kw.eu-west-2.rds.amazonaws.com")
-
-`DATABASE_URL=postgresql+asyncpg://clm_user:clm_password@pg-db.ch826uia61kw.eu-west-2.rds.amazonaws.com:5432/clm_db`
-
-Set SMTP configuration
-
-`SMTP_SERVER=mail.example.com SMTP_PORT=587 SENDER_EMAIL=notify@example.com SENDER_PASSWORD=P@ssword123. SMTP_USE_TLS=true SMTP_USE_SSL=false`
-
-Set Keycloak parameters provided by Keycloak service provider (for example Dictalabs provided Keycloak).
-
-`KEYCLOAK_BASE_URL=https://keycloak.example.com:8443 KEYCLOAK_REALM=clm KEYCLOAK_CLIENT_ID=clm KEYCLOAK_CLIENT_SECRET= add client secret`
-
-Set EJBCA connector URL (for example Dictalabs provided EJBCA)
-
-`EJBCA_CONNECTOR=http://YourDomain.com:8004`
-
-To run all the backend services run the following command
-
-`docker compose up -d`
-
-The backend services docker container will start working. You can verify as well.
-
-`docker ps -a`
-
-To view logs of a backend service you can use following command and to stop view logs you will use **ctrl+c**
+When you receive the licence, put it in the package folder (next to `clm.sh`) and name it exactly `license.lic.xml`:
 
 ```bash
-docker logs -f clm_api
-docker logs -f est_server
-docker logs -f acme_server
-docker logs -f redis
-docker logs -f scep_server
-docker logs -f cmp_server
-docker logs -f celery_beat
-docker logs -f celery_worker
+cp /path/to/received-licence.xml ./license.lic.xml
 ```
+
+!!! tip
+    You can also add the licence later. Copy it into the package folder as `license.lic.xml`, then run `sudo ./clm.sh restart`. All CLM containers read the licence from this file.
+
+---
+
+## **5. Run the Install Wizard**
+
+Start the wizard:
+
+```bash
+sudo ./clm.sh install
+```
+
+You can also run `sudo ./clm.sh` with no argument to open an interactive menu (see [Managing CLM](#7-managing-clm)).
+
+The wizard goes through these steps:
+
+### **Step 1: Prerequisites**
+
+The wizard detects the operating system and installs anything that's missing: Docker and Compose, Nginx, Certbot, curl and openssl. It also opens ports **80**, **443** and **8444** in the firewall (firewalld or ufw) and configures SELinux where it's enabled. Port 8444 is used only for certificate-based login to the API.
+
+### **Step 2: Licence**
+
+If `license.lic.xml` is already in the package folder, the wizard uses it. Otherwise it asks for the path of the licence file and copies it into the folder as `license.lic.xml`.
+
+### **Step 3: Protocol servers**
+
+Choose the enrollment protocol servers to run by number: `1` ACME, `2` SCEP, `3` EST, `4` CMP. For example, enter `1,3` for ACME and EST, `a` for all, or `0` for none (only the CLM API and web app run).
+
+The wizard only runs the servers you select, and only asks for their URLs and creates their Nginx files.
+
+### **Step 4: URLs**
+
+Enter the **API URL**, the **App URL**, and the URL of each protocol server you selected.
+
+- Use the format `https://hostname`, for example `https://api.clm.example.com`, with no port and no path. Nginx serves every host on port 443.
+- If you leave out `https://`, the wizard adds it. It also removes a trailing `/` or `/api/v1`.
+- Each service needs its own hostname.
+- Only SCEP may use `http://`, because many SCEP devices don't support HTTPS.
+
+The wizard uses these URLs to fill in the related settings in `.env` (allowed origins, allowed hosts and the cookie domain).
+
+### **Step 5: Database**
+
+Choose where the CLM database runs:
+
+- **On this machine:** enter a database name, username and password. A PostgreSQL container creates the database and user. Press **Enter** at the password prompt to generate a strong password. A generated password is shown on screen right away and again in the final summary. A password you type yourself is never printed.
+- **External server:** enter the IP address or hostname, port, database name, username and password. The wizard tests the connection. The database and user must already exist.
+
+### **Step 6: Protocol certificates**
+
+- **CMP** (if selected): the wizard doesn't ask anything here. It creates the CMP server's internal TLS keystore and certificate automatically. On a re-run, it keeps the existing keystore.
+- **EST** (if selected): the wizard doesn't ask anything here either. By default, EST devices enroll with HTTP Basic (username and password), and certificate-based EST authentication (mTLS) is off. To turn mTLS on later, see [EST client certificates](#est-client-certificates-mtls).
+
+### **Step 7: Admin account**
+
+Enter the username, email and password for the first CLM administrator.
+
+### **Step 8: Images**
+
+The wizard checks the SHA256 checksums of the archives in `images/` and loads them into Docker. Images that are already loaded are skipped. If the package has no image archives, the wizard asks for the image tags and downloads them from the registry.
+
+### **Step 9: SSL certificates and Nginx**
+
+SSL is required. Choose one option:
+
+- **Your own certificate files:** enter the paths to the certificate and private key. You can use one wildcard or SAN certificate for all hosts, or one certificate per host. The wizard checks that the files exist, are in PEM format, and that the key matches the certificate. If any check fails, it asks again. It warns you if a certificate has expired or doesn't cover the hostname.
+- **Let's Encrypt:** the wizard requests a certificate for each host with Certbot. If a host doesn't get a certificate, the wizard asks for certificate files for that host.
+
+Finally, the wizard tests the Nginx configuration (`nginx -t`). If the test fails, it removes the CLM Nginx files again and stops the install.
+
+!!! note "Secrets"
+    The wizard generates all secret keys automatically (application, JWT, encryption, Redis and internal tokens). A re-run never replaces existing secrets. When you re-run `install`, your current values are offered as defaults.
+
+---
+
+## **6. Verify the Installation**
+
+Check that all services are running and healthy:
+
+```bash
+sudo ./clm.sh status
+```
+
+The status command shows each container's health, checks the API and the web app, and lists the URLs. Then open the **App URL** in a browser and log in with the admin account from Step 7. See [Home → Login](index.md#login).
+
+---
+
+## **7. Managing CLM**
+
+Run `sudo ./clm.sh` with no argument to open the menu, or pass a command directly:
+
+| Menu | Command | What it does |
+| --- | --- | --- |
+| 1 | `machine-id` | Reads the machine ID for the licence and saves it in `machine-id.txt` |
+| 2 | `prereqs` | Checks and installs the prerequisites, opens the firewall, configures SELinux |
+| 3 | `install` | Runs the install wizard. On a re-run, current values are the defaults and existing secrets are kept |
+| 4 / 5 | `start` / `stop` | Starts or stops all services. `stop` never deletes data |
+| 6 | `restart [all \| service...]` | With no argument, lists the services (clm-api, celery_worker, celery_beat, redis, postgres, the enabled protocol servers, clm-web-app) to choose by number, e.g. `1,6`, or `a` for all. The chosen containers are recreated, so changes to `.env` and `config.json` take effect |
+| 7 | `update` | Updates the services, SSL certificates or URLs (see below) |
+| 8 | `status` | Shows container health, checks the API and the web app, and lists the URLs |
+| 9 | `logs [service]` | Follows the logs of a service |
+| 10 | `uninstall` | Removes the containers. Local data is deleted only if you type `DELETE` |
+
+### **Updating CLM**
+
+Run `sudo ./clm.sh update` and choose what to update:
+
+1. **Services (new CLM version):** put the new image archives in `images/` and select this option. The wizard loads the new images, **backs up the database** to `backups/`, starts the new version and runs a health check. Press **Enter** to deploy the newest version in `images/`, or type another version.
+
+    !!! warning
+        There is no automatic rollback. If the health check fails, the new version stays deployed. Check the logs and run `update` again with another version.
+
+2. **SSL certificates:** shows each host's current certificate and expiry date, then runs the SSL step again. Press **Enter** at a path prompt to keep the current file. With Let's Encrypt, `certbot renew` runs for each host and only renews certificates that expire within 30 days. Nginx is reloaded and the CLM services keep running.
+
+3. **URLs:** lists the current URLs with numbers. Enter one number (e.g. `1`), several (`1,3`), or `a` to go through all of them. Press **Enter** to keep a URL. The same rules as in the install wizard apply, including the API/App hostname check.
+    - The wizard updates `.env`, `config/config.json` and the Nginx files. It saves the previous `.env` as `.env.bak.<date>`.
+    - The SSL step runs next, because a new hostname needs a certificate that covers it. Its DNS record must point to this server.
+    - Nginx sites for hostnames that are no longer used are disabled and kept as `.bak`.
+    - Finally, all services except PostgreSQL and Redis restart so they use the new URLs.
+
+### **EST client certificates (mTLS)**
+
+To let EST devices authenticate with client certificates:
+
+1. Copy the CA bundle (`.pem`) of the CAs that issue the devices' client certificates to the server.
+2. Add `CLM_EST_CLIENT_CA=/path/to/est-client-ca.pem` to `.env`.
+3. Run `sudo ./clm.sh install` again.
+
+Without this bundle, Nginx doesn't request client certificates on the EST host, and EST devices enroll with HTTP Basic credentials only. To set the authentication mode per EST profile, see [EST Server](est_server.md).
+
+---
+
+## **8. Ports**
+
+Nginx serves all CLM hostnames on port **443** (HTTPS). The services listen on these host ports behind Nginx:
+
+| Service | Host port | Note |
+| --- | --- | --- |
+| API | 8000 | Served through the API hostname |
+| ACME | 8001 | Only if ACME is enabled |
+| SCEP | 8002 | Only if SCEP is enabled |
+| EST | `127.0.0.1:8013` | Only if EST is enabled. The container still listens on 8003 |
+| Web app | 8090 | Default. Change it with `CLM_WEB_PORT` in `.env` |
+| Certificate login | 8444 | Opened in the firewall. Used only for certificate-based login to the API |
+
+PostgreSQL (5432) and Redis (6379) listen on `127.0.0.1` only.

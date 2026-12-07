@@ -36,6 +36,7 @@ Summary cards show **Total Orders**, **Success Rate**, **Active Failed Orders**,
     ![Create SCEP Profile form](images/create_scep_profile_form.png)
 
     - **Profile Name*** — e.g. `scep.dl` or `scep-dl`.
+    - **Certificate profile*** — the [certificate profile](certificate_profiles.md) used for enrollments. The profile decides the CA connector and what is issued. The stricter of the profile's rules and this protocol profile's rules applies. Only profiles that allow the **SCEP** channel are listed.
     - **Connectors***
     - **Publish to AD** — optionally publish issued certificates to the matching Active Directory identity (see [Active Directory](active_directory.md)).
     - **Challenge Validation** — how enrolling clients are authenticated:
@@ -43,8 +44,10 @@ Summary cards show **Total Orders**, **Success Rate**, **Active Failed Orders**,
         - **Static password** — reveals a **Challenge Password*** field; clients present this shared secret to enroll. Use **Change Password**/**Keep Password** to update or retain it on an existing profile.
         - **Validated by Microsoft Intune** — reveals an **Intune Connector** dropdown (or **Automatic**, which uses the tenant's active Intune connector). The selected connector's Entra app needs the SCEP challenge validation permission.
         - **One-time passwords** — each enrollment consumes a single-use challenge password that an administrator generates in advance (see below).
+    - **Allowed key types**, **Allowed key sizes** — limit the keys devices may use. The default is any key type and any key size.
+    - **Default validity (days)**, **Maximum validity (days)**
     - **Status** — Active or Inactive.
-    - **Require Manual Approval** — route enrollments through [Approvals](approvals.md) before issuance.
+    - **Require Manual Approval** — hold enrollments for approval before issuance. Held SCEP requests are reviewed under [Certificate Requests](certificate_requests.md) (source **SCEP**, status **Pending**). Click **Held requests** (top right of the SCEP Server page) to open them.
 
 3. Click **Create SCEP Profile** to save.
 

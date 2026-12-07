@@ -41,6 +41,13 @@ Summary cards show the full lifecycle of approval-relevant requests:
 
 Click the eye icon on any row to open its detail view, where you can inspect the request's full subject information before deciding. For a request still in **Pending Approval**, use the row's action menu to approve, reject, or halt it. Once a decision is recorded, the **Approval Status** and **Reviewed By** columns update immediately, and — if approved — the request becomes eligible for issuance from [Certificates](certificates.md).
 
+### Requests made with a certificate profile
+
+When a request uses a [certificate profile](certificate_profiles.md), the profile sets how many approvals it needs: none, one, or two. A request that needs two approvals shows its progress, e.g. **Approval 1 of 2**, and stays pending until the second approval is recorded.
+
+- The requester can never approve their own request.
+- The two approvals must come from two different people.
+
 ## Notifications
 
 CLM notifies operators by email and in-app when an approval-relevant request changes state:
