@@ -217,9 +217,8 @@ body {
   margin: 0 !important;
   display: flex;
   align-items: center;
-  /* Material's own default (flex: 0.01 1 auto) barely lets this grow, so the
-     title next to it gets squeezed and ellipsized even with plenty of room
-     in the bar — let each side actually claim its fair share of the width. */
+  /* Previous on the left edge, Next on the right edge (same as the
+     QuantumShield guide). */
   flex: 1 1 auto !important;
 }
 
@@ -436,4 +435,13 @@ body {
 /* tidy empty-state row */
 .md-search-result__meta {
   line-height: 1.7rem;
+}
+
+/* ==========================================================================
+   Layout width: use more of wide screens so the content, sidebar and
+   "On this page" panel don't float in the middle with empty space on both
+   sides. The header and footer follow the same grid.
+   ========================================================================== */
+.md-grid {
+  max-width: 96vw;
 }
